@@ -1,0 +1,13 @@
+[project]
+name = "MarseBeat"
+version = "0.1.0"
+description = "Music player"
+requires-python = ">=3.14"
+dependencies = [
+    "kivy>=2.3.2",
+    "kivymd>=2.0.0",
+    "platformdirs>=4.16.0",
+    "pydantic>=2.14.4",
+    "pygame-ce>=2.5.8",
+    "pyyaml>=6.0.5",
+]

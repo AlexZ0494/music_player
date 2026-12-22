@@ -1,0 +1,17 @@
+#:import dp kivy.metrics.dp
+#:import NavigationBar src.presentation.widgets.nav_bar
+
+<NavigationBar>:
+    orientation: "horizontal" if root.compact else "vertical"
+    adaptive_width: not root.compact
+    adaptive_height: root.compact
+    md_bg_color: 0, 0, 0, 0.3
+    padding: dp(12)
+    radius: dp(40)
+
+    MDBoxLayout:
+        id: nav_container
+        orientation: root.orientation
+        adaptive_size: True
+        pos_hint: {"center_x": .5, "center_y": .5}
+        spacing: dp(20) if not root.compact else dp(4)

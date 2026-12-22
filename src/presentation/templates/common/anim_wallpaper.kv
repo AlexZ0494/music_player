@@ -1,0 +1,11 @@
+#:import FloatingSphere src.presentation.widgets.floating_sphere
+
+<FloatingSphere>:
+    size_hint: None, None
+    size: 800, 800
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 0.03
+        Ellipse:
+            pos: self.pos
+            size: self.size

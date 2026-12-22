@@ -1,0 +1,89 @@
+#:import dp kivy.metrics.dp
+#:import FloatingSphere src.presentation.widgets.floating_sphere
+#:import NavigationBar src.presentation.widgets.nav_bar
+
+<HomeTabletLayout@FloatLayout>:
+    FloatingSphere:
+        id: sphere
+    FloatingSphere:
+        id: sphere1
+    FloatingSphere:
+        id: sphere2
+
+    MDBoxLayout:
+        size_hint: 1, 1
+        orientation: "vertical"
+        md_bg_color: 196/255, 30/255, 58/255, 0.5
+        padding: dp(5), dp(10), dp(5), dp(5)
+        spacing: dp(10)
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: 1
+
+            # Навигация слева
+            NavigationBar:
+                id: nav_bar
+                compact: False
+
+            # Контент
+            MDBoxLayout:
+                id: content
+                orientation: "vertical"
+                padding: dp(5), 0, 0, 0
+
+        # Плеер снизу
+        MDBoxLayout:
+            id: player
+            orientation: "vertical"
+            md_bg_color: 0, 0, 0, 0.5
+            adaptive_height: True
+            radius: dp(30)
+            padding: dp(20), 0, dp(20), 0
+
+            MDBoxLayout:
+                orientation: "horizontal"
+                spacing: dp(8)
+
+                MDIconButton:
+                    icon: "skip-previous-outline"
+                    icon_size: "30sp"
+                    pos_hint: {"center_y": .5}
+                    on_press: app.player.prev_track()
+
+                MDIconButton:
+                    id: play_pause
+                    icon: "play"
+                    icon_size: "40sp"
+                    pos_hint: {"center_y": .5}
+                    on_press: app.player.toggle_pause()
+
+                MDIconButton:
+                    icon: "skip-next-outline"
+                    icon_size: "30sp"
+                    pos_hint: {"center_y": .5}
+                    on_press: app.player.next_track()
+
+                MDLabel:
+                    id: name_track
+                    text: ""
+                    font_name: app.font_regular
+                    halign: "center"
+                    valign: "center"
+                    font_size: "22sp"
+                    theme_text_color: "Primary"
+                    shorten: True
+                    shorten_from: "right"
+
+                MDIconButton:
+                    icon: "plus"
+                    icon_size: "30sp"
+                    pos_hint: {"center_y": .5}
+                MDIconButton:
+                    icon: "heart-plus-outline"
+                    icon_size: "30sp"
+                    pos_hint: {"center_y": .5}
+                MDIconButton:
+                    icon: "download-outline"
+                    icon_size: "30sp"
+                    pos_hint: {"center_y": .5}

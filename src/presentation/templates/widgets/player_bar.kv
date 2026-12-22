@@ -1,0 +1,57 @@
+#:import dp kivy.metrics.dp
+#:import PlayerBar src.presentation.widgets.player_bar
+
+<PlayerBar>:
+    orientation: "vertical"
+    md_bg_color: 0, 0, 0, 0.5
+    radius: dp(30)
+    padding: dp(8)
+    adaptive_height: True
+
+    MDBoxLayout:
+        orientation: "horizontal"
+        spacing: dp(8)
+        padding: dp(20), 0, dp(20), 0
+
+        MDIconButton:
+            icon: "skip-previous-outline"
+            icon_size: "30sp"
+            pos_hint: {"center_y": .5}
+            on_press: root.prev_track()
+
+        MDIconButton:
+            icon: "pause" if root.is_playing else "play"
+            icon_size: "40sp"
+            pos_hint: {"center_y": .5}
+            on_press: root.toggle_play()
+
+        MDIconButton:
+            icon: "skip-next-outline"
+            icon_size: "30sp"
+            pos_hint: {"center_y": .5}
+            on_press: root.next_track()
+
+        MDLabel:
+            text: root.track_name
+            font_name: app.font_regular
+            halign: "center"
+            valign: "center"
+            font_size: "24sp"
+            theme_text_color: "Primary"
+            shorten: True
+            shorten_from: "right"
+
+        MDIconButton:
+            icon: "plus"
+            icon_size: "30sp"
+            pos_hint: {"center_y": .5}
+
+        MDIconButton:
+            icon: "heart-plus-outline"
+            icon_size: "30sp"
+            pos_hint: {"center_y": .5}
+
+        MDIconButton:
+            icon: "download-outline"
+            icon_size: "30sp"
+            pos_hint: {"center_y": .5}

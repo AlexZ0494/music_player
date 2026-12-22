@@ -1,4 +1,6 @@
-from View import view_homepage
+import pygame
 
-if __name__ == '__main__':
-    view_homepage.run_view()
+from src.presentation.app import MarsbeatApp
+
+if __name__ == "__main__":
+    MarsbeatApp().run()
