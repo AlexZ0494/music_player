@@ -1,11 +1,26 @@
-#:import FloatingSphere src.presentation.widgets.floating_sphere
+#:import BoxShadow kivy.graphics.BoxShadow
 
-<FloatingSphere>:
+<Floating_Sphere>:
     size_hint: None, None
-    size: 800, 800
-    canvas:
+    size: 350, 350
+    overhang_ratio: 0.1
+
+    canvas.before:
+        # Цвет мягкого свечения (тень BoxShadow)
         Color:
-            rgba: 1, 1, 1, 0.03
+            rgba: 255/255, 170/255, 29/255, 0.25
+        BoxShadow:
+            inset: False
+            size: self.size
+            pos: self.pos
+            offset: [-10, -10]
+            blur_radius: 500
+            spread_radius: [-10, -10]
+            border_radius: [self.width / 2, self.width / 2, self.width / 2, self.width / 2]
+
+        # Ядро сферы — полупрозрачное, чтобы не было жёсткого диска
+        Color:
+            rgba: 255/255, 170/255, 29/255, 0.10
         Ellipse:
             pos: self.pos
             size: self.size

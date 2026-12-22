@@ -63,7 +63,10 @@ class HomeScreen(MDBoxLayout):
         for key in ("sphere", "sphere1", "sphere2"):
             if key in self._layout.ids:
                 self._layout.ids[key].start()
-
+            print("spheres:", [k for k in self._layout.ids if k.startswith("sphere")])
+            print("sizes:",
+                  [(self._layout.ids[k].pos, self._layout.ids[k].size) for k in ("sphere", "sphere1", "sphere2") if
+                   k in self._layout.ids])
         # Применяем текущее состояние плеера, если что-то уже играет
         if self.player._current is not None:
             self._on_track_changed(self.player._current)
